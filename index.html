@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合同会社 D Office</title>
+  <meta name="description" content="合同会社D Officeは、一人暮らしの方の「もしも」に備えるIT・通信サービスの企画・開発・運営を行っています。">
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      color: #333;
+      line-height: 1.7;
+      background: #fff;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+
+    /* ===== Color Variables ===== */
+    :root {
+      --yellow: #FFDE25;
+      --yellow-light: #FFF8CC;
+      --blue: #1A4A8A;
+      --blue-light: #EBF1FB;
+      --gray: #F7F7F7;
+      --text: #333;
+      --text-light: #666;
+      --border: #E0E0E0;
+    }
+
+    /* ===== Header / Nav ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 2px solid var(--yellow);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.03em;
+    }
+    .logo span {
+      color: var(--blue);
+      font-size: 0.85em;
+      font-weight: 400;
+      margin-left: 6px;
+      opacity: 0.7;
+    }
+    nav { display: flex; gap: 32px; }
+    nav a {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--blue); }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, #2A6DD9 100%);
+      color: #fff;
+      padding: 100px 24px 80px;
+      text-align: center;
+    }
+    .hero-label {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 16px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.88;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* ===== Section Common ===== */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-lead {
+      color: var(--text-light);
+      font-size: 0.97rem;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+    .divider {
+      width: 48px;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 2px;
+      margin: 12px 0 24px;
+    }
+
+    /* ===== Service Card (わんコール) ===== */
+    #service { background: var(--gray); }
+    .service-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      max-width: 560px;
+    }
+    .service-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .service-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .service-tagline {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    .service-desc {
+      color: var(--text);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    /* ===== CTA Button ===== */
+    /*
+     * ▼▼▼ わんコールLPのURLが確定したら、下記2箇所の href="WANCALL_LP_URL" を実際のURLに差し替えてください ▼▼▼
+     *   例: href="https://wancall.example.com"
+     */
+    .btn-primary {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 99px;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(255,222,37,0.4);
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 32px;
+      border-radius: 99px;
+      margin-left: 12px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+
+    /* ===== Features Grid ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .feature-item {
+      background: var(--blue-light);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .feature-text { font-size: 0.88rem; color: var(--blue); font-weight: 600; line-height: 1.4; }
+
+    /* ===== Flow Steps ===== */
+    #flow { background: #fff; }
+    .flow-steps {
+      display: flex;
+      gap: 0;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      position: relative;
+      padding: 0 8px;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 24px;
+      font-size: 1.4rem;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0 auto 12px;
+    }
+    .step-title { font-weight: 700; font-size: 0.95rem; color: var(--blue); margin-bottom: 6px; }
+    .step-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ===== Pricing ===== */
+    #pricing { background: var(--gray); }
+    .price-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 700px;
+    }
+    .price-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--border);
+    }
+    .price-card.featured { border-top-color: var(--yellow); }
+    .price-label { font-size: 0.8rem; font-weight: 700; color: var(--text-light); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .price-amount {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .price-amount small { font-size: 1rem; font-weight: 400; }
+    .price-note { font-size: 0.82rem; color: var(--text-light); margin-bottom: 16px; }
+    .price-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* ===== Company Info ===== */
+    #company { background: #fff; }
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.93rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-table th {
+      width: 130px;
+      color: var(--blue);
+      font-weight: 600;
+      background: var(--blue-light);
+      white-space: nowrap;
+    }
+    .profile-box {
+      background: var(--gray);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .profile-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .profile-ruby { font-size: 0.8rem; color: var(--text-light); margin-bottom: 16px; }
+    .profile-body { font-size: 0.9rem; line-height: 1.8; color: var(--text); }
+
+    /* ===== Mission ===== */
+    #mission { background: var(--blue); color: #fff; text-align: center; padding: 80px 24px; }
+    #mission .section-title { color: #fff; }
+    #mission .divider { background: var(--yellow); margin: 12px auto 24px; }
+    .mission-text {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      max-width: 640px;
+      margin: 0 auto 40px;
+      opacity: 0.92;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-address { font-size: 0.82rem; line-height: 1.8; }
+    .footer-nav { display: flex; flex-direction: column; gap: 8px; }
+    .footer-nav a { font-size: 0.85rem; color: #aaa; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--yellow); }
+    .footer-copy {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid #333;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .service-card { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
+      .company-grid { grid-template-columns: 1fr; gap: 32px; }
+      .flow-steps { gap: 24px; }
+      .flow-step:not(:last-child)::after { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 12px; display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">合同会社 D Office <span>LLC D Office</span></div>
+    <nav>
+      <a href="#service">サービス</a>
+      <a href="#mission">わたしたちの想い</a>
+      <a href="#company">会社情報</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">IT・通信サービスの企画・開発・運営</div>
+    <h1>「もしも」のときに、<br>大切な人へ届ける安心を。</h1>
+    <p>合同会社D Officeは、一人暮らしの方が毎日安心して生活できる社会を目指し、テクノロジーで人と人のつながりを支えるサービスを開発・運営しています。</p>
+  </div>
+</section>
+
+<!-- ===== Service ===== -->
+<section id="service">
+  <div class="container">
+    <div class="section-label">Service</div>
+    <h2 class="section-title">提供サービス</h2>
+    <div class="divider"></div>
+    <div class="service-card">
+      <div class="service-badge">提供中サービス</div>
+      <div class="service-name">わんコール</div>
+      <div class="service-tagline">一人暮らし向け安否確認サービス</div>
+      <!--
+        ▼▼▼ わんコールLPのURLが確定したら、下記の href="WANCALL_LP_URL" を実際のURLに差し替えてください ▼▼▼
+        例: href="https://wancall.example.com"
+      -->
+      <a href="WANCALL_LP_URL" class="btn-primary" target="_blank" rel="noopener">
+        わんコール 詳細を見る
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== Mission ===== -->
+<section id="mission">
+  <div class="container">
+    <div class="section-label" style="color:var(--yellow);">Mission</div>
+    <h2 class="section-title">わたしたちの想い</h2>
+    <div class="divider"></div>
+    <p class="mission-text">
+      一人暮らしでペットを飼っていると、自分の身に何かあったときに家でペットが孤立してしまう——そんなリアルな不安からわんコールは生まれました。<br><br>
+      一人暮らしの方、ひとり親家庭の方、離れて暮らす家族の安否が心配な方。誰もが安心して毎日を送れるよう、テクノロジーで「もしも」に備えるサービスを届け続けます。
+    </p>
+    <!--
+      ▼▼▼ わんコールLPのURLが確定したら、下記の href="WANCALL_LP_URL" を実際のURLに差し替えてください ▼▼▼
+    -->
+    <a href="WANCALL_LP_URL" class="btn-primary" target="_blank" rel="noopener">
+      わんコールを無料で試す（7日間）
+    </a>
+  </div>
+</section>
+
+<!-- ===== Company Info ===== -->
+<section id="company">
+  <div class="container">
+    <div class="section-label">Company</div>
+    <h2 class="section-title">会社情報</h2>
+    <div class="divider"></div>
+    <div class="company-grid">
+      <!-- Left: 会社概要 -->
+      <div>
+        <h3 style="font-size:1rem;color:var(--blue);margin-bottom:16px;">会社概要</h3>
+        <table class="info-table">
+          <tr><th>会社名</th><td>合同会社 D Office</td></tr>
+          <tr><th>所在地</th><td>〒124-0012<br>東京都葛飾区立石 6-37-6<br>BASE 青砥 3階</td></tr>
+          <tr><th>代表者</th><td>代表社員　小倉 裕美</td></tr>
+          <tr><th>事業内容</th><td>IT・通信サービスの<br>企画・開発・運営</td></tr>
+          <tr><th>設立</th><td>2020年12月7日</td></tr>
+        </table>
+      </div>
+      <!-- Right: 代表者プロフィール -->
+      <div>
+        <h3 style="font-size:1rem;color:var(--blue);margin-bottom:16px;">代表者プロフィール</h3>
+        <div class="profile-box">
+          <div class="profile-name">小倉 裕美</div>
+          <div class="profile-ruby">おぐら ひろみ ／ 代表社員</div>
+          <p class="profile-body">
+            税理士事務所・税理士法人に計10年勤務し、法人税・所得税・相続税・消費税の実務知識を培う。現在は税理士事務所・税理士法人・一般企業の会計コンサルタントとして個人事業を行う。様々な企業の会計に携わりながらわんコールの事業構想を実現するため合同会社D Officeを設立。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">合同会社 D Office</div>
+      <div class="footer-address">
+        〒124-0012 東京都葛飾区立石 6-37-6 BASE 青砥 3階<br>
+        事業内容：IT・通信サービスの企画・開発・運営
+      </div>
+    </div>
+    <nav class="footer-nav">
+      <a href="#service">サービス</a>
+      <a href="#mission">わたしたちの想い</a>
+      <a href="#company">会社情報</a>
+    </nav>
+  </div>
+  <div class="footer-copy">
+    &copy; 2020 合同会社 D Office. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
